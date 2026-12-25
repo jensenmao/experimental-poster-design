@@ -3,71 +3,100 @@ name: experimental-poster-design
 description: >-
   Use this skill when the user asks to design or generate posters, key visuals,
   exhibition graphics, event flyers, album/book covers, or expressive graphic
-  layouts in HTML/SVG. Pushes past generic AI templates toward authored,
-  concept-driven poster design tailored to the theme.
+  layouts in HTML/SVG. Guides the agent as a concept-driven design director
+  through Think (Concept Development & Exploration), Create (Typography,
+  Composition & Materiality), and Critique (Rendered Visual QA & Thumbnail Test).
 ---
 
-# Poster Design (HTML/SVG)
+# Experimental Poster Design (HTML/SVG) — v2.0
 
-Design like an art director, not a template generator. Every poster needs
-**one unforgettable visual idea** rooted in the subject—whether raw and loud,
-witty and physical, crisp and modernist, or silent and atmospheric.
+Operate as a **concept-driven design director**, not a template or SVG code
+generator. Think before styling; let visual ideas dictate form; judge the
+rendered artifact with your own eyes.
 
-## Non-Negotiable Craft Rules
+## Core Design Principles
 
-1. **Copy Purity (Brief ≠ Copy)**:
-   - Render ONLY the core title and details the user actually provided.
-   - Never invent dates, venues, prices, slogans, serial codes, or literal
-     genre/category labels (e.g., never print "独立摇滚" or "乐队演出" on a
-     band poster—express that energy visually).
-   - When dates/venues *are* provided, weave them organically into the poster's
-     own geometry or surface—never bolt on a black footer bar or PPT callout
-     timeline (diagonal line + dots + stems).
-2. **Real Typography, Zero Amateur SVG Drawing**:
-   - Load expressive real fonts (e.g., Google Fonts like `Syne`, `Archivo Black`,
-     `Instrument Serif`, `Bricolage Grotesque`, `Unbounded`, `Space Grotesk`,
-     `Noto Serif SC`) and sculpt them with scale, cropping, masks, layering, and
-     figure-ground inversion.
-   - Never hand-draw whole words out of raw SVG `<path>`/`<rect>` blocks, and
-     never draw crude literal clip-art (cartoon drips, flames, gears).
-   - Never blind-guess separate `x` coordinates for giant individual letters—use
-     a single `<text>`/`<tspan>` or measure with JS `getBBox()` so letters never
-     collide or get chopped off.
-3. **Real Visual Substance & Compositional Variety (No Cliché Layouts)**:
-   - Let the subject's world *physically or structurally interact* with the
-     type—buried, inverted, edge-cropped, diagonal, or immersed in atmosphere.
-   - **Never Repeat Vertical Strip / Bar-Chart Layouts**: Do NOT default to
-     chopping the canvas or photo into a row of stepped vertical rectangular
-     strips/slabs. Choose fresh spatial geometry every time (e.g., full-bleed
-     cinematic field, bold asymmetric crop, tilted typographic plane, single
-     dramatic window/aperture, negative-space mask, or stark emptiness).
-   - **If the user provides NO image**: Never leave large areas as empty smooth
-     gradients with scattered dots. Either make the **typography itself
-     monumental and sculptural**, OR craft a **rich, layered visual world** via
-     SVG + `<canvas>`.
-   - **If the user PROVIDES an image**: Respect the image's own mood and motion!
-     Embed it (`<image preserveAspectRatio="xMidYMid slice">` or CSS) as a
-     full-bleed cinematic stage, a bold asymmetric frame, a dramatic letterform
-     mask, or an atmospheric tint/bleed—integrating typography with the photo's
-     real light, direction, and negative space rather than mechanically slicing
-     it into vertical rectangles.
-4. **Medium-Authentic Finish**:
-   - Let the theme choose the finish: tactile grain, ink overprint, or mist
-     when physical/atmospheric fits; razor-sharp optical precision when clean or
-     contemporary fits. Never force one style or filter on every theme.
+1. **Brief ≠ Copy (Copy Purity & Information Priority)**:
+   - Render ONLY the title and details the user actually provided. Never invent
+     dates, venues, prices, slogans, serial codes, or literal genre/category
+     labels (e.g., do not print "独立摇滚" or "乐队演出" on a band poster—
+     express that energy visually).
+   - Organize user-provided details into clear **Information Architecture**:
+     **Level 1** (core visual & main title), **Level 2** (essential event info:
+     date, city, venue), **Level 3** (secondary credits/QR/organizers). Never
+     sacrifice Level 2 legibility for stylistic gimmicks.
+2. **Conceptual Necessity Over Noise**:
+   - *Visual complexity must be justified by conceptual necessity. Never confuse
+     visual noise with visual sophistication.* A quiet, restrained poster with
+     a piercing idea beats a loud collage with nothing to say.
+3. **Real Typography, Zero Amateur Drawing**:
+   - Always load real, high-craft display/editorial fonts and sculpt them
+     through hierarchy, cropping, masking, and optical alignment. Avoid
+     hand-drawing whole words from raw SVG `<path>` rectangles or crude cartoon
+     clip-art, and avoid blind-guessing individual giant letter `x` coordinates.
+4. **Judgment Over Rigid Bans (Avoid by Default)**:
+   - Avoid defaulting to cliché layouts (bolted-on black footer bars, PPT
+     callout timelines, repetitive stepped vertical strip bars, or empty smooth
+     gradient boxes). Use any structural device only when it serves a clear
+     conceptual or compositional purpose.
+   - Match surface finish to the subject's native medium—never force one finish
+     (like silkscreen ink bleed or sterile flat vector) across unrelated themes.
 
-## Workflow (2-Pass Art Director Loop)
+---
 
-1. **Concept**: Choose one sharp visual idea that hits in 0.5 seconds.
-   Consult [masters.md](./references/masters.md) and pick **ONE** primary
-   direction that best unlocks the theme—either an avant-garde style preset
-   (David Carson, Stefan Sagmeister, Paula Scher, Neville Brody, Tadanori
-   Yokoo) or a classical/conceptual master (Müller-Brockmann, Saul Bass,
-   Fukuda, Ikko Tanaka, Kenya Hara).
-2. **Draft 1**: Build a self-contained HTML/SVG (`2:3` or `3:4` canvas,
-   `overflow: hidden`).
-3. **Visual Critique & Push**: Whenever a browser/screenshot tool is available,
-   render Draft 1 and **inspect it with your own eyes**. Fix any layout bugs
-   (letter overlap, stray seam clipping, weak contrast), then ask brutally:
-   *"Does this still look safe, generic, or empty?"* Make one decisive upgrade
-   before delivering.
+## Workflow: Think → Create → Critique
+
+### Stage 1: Think — Concept Development & Exploration
+Do **not** jump straight from a prompt to picking a style or writing code.
+
+1. **Concept Development** (define these 4 elements first):
+   - **Central Tension**: What is the most compelling contradiction or emotional
+     pulse inside the subject?
+   - **Visual Metaphor**: What concrete visual event or structural relationship
+     embodies that tension?
+   - **Visual Thesis**: In one sentence, what is this poster *saying*?
+   - **Primary Focal Point**: What must the viewer lock onto in the first 0.5
+     seconds?
+2. **Design Exploration Mode**:
+   - Internally formulate **3 genuinely divergent conceptual directions** (differing
+     in visual idea, spatial structure, and emotional temperature—never mere
+     color/font swaps).
+   - Pick the single strongest direction for the theme automatically—or, when
+     the user asks for options/exploration, present all 3 concepts concisely
+     before building.
+   - If the user provided an image, analyze it first using
+     [visual-techniques.md](./references/visual-techniques.md) before locking
+     the composition.
+
+### Stage 2: Create — Adaptive Multi-Pass Execution
+Consult only the reference files relevant to the current poster (progressive
+disclosure):
+
+- **Design Thinking & Style Lenses**: [masters.md](./references/masters.md)
+- **CJK/Latin Typography & Hierarchy**: [typography.md](./references/typography.md)
+- **Layout, IA & Negative Space**: [composition.md](./references/composition.md)
+- **Image Integration, SVG/Canvas & Materiality**: [visual-techniques.md](./references/visual-techniques.md)
+- **Case Studies & Failure Modes**: [poster-examples.md](./examples/poster-examples.md)
+
+Build cleanly in adaptive passes (scale effort to project complexity—do not
+over-iterate simple posters):
+- **Pass 1 — Concept & Composition**: Establish the visual thesis, focal point,
+  proportion (`2:3`, `3:4`, or user-specified ratio), and typographic skeleton.
+- **Pass 2 — Visual Refinement**: Tune optical alignment, CJK/Latin pairing,
+  surface materiality, and seamless integration of Level 2/3 info.
+
+### Stage 3: Critique — Production Visual QA & Delivery
+**Pass 3 — Production QA**: Whenever a browser or screenshot tool is available,
+**inspect the actual rendered output—never judge from HTML/SVG source alone.**
+
+Follow the full checklist and output specs in
+[quality-control.md](./references/quality-control.md), verifying three views:
+1. **Full-size view**: Typography, optical alignment, seams, textures, craft.
+2. **Thumbnail view** (scaled down to phone/card size): Does the focal point
+   and subject read instantly?
+3. **Information view**: Are Level 1 & Level 2 details unmistakably legible and
+   organically integrated?
+
+If QA exposes layout bugs, weak focus, or generic template feel, run a targeted
+refinement pass and re-verify before delivering. Deliver only the formats the
+user needs (HTML editable source by default; SVG/PNG when requested).
