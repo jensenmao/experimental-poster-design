@@ -31,7 +31,8 @@ Before delivering, verify every item on the rendered artifact:
 - [ ] **Fonts Actually Loaded**: Confirm Google Fonts / specified CJK & Latin
       typefaces rendered properly—no silent fallback to default serif/Arial.
 - [ ] **Zero Unjustified Clutter**: Every element serves the visual thesis; no
-      invented copy, fake metadata, or filler decorations.
+      invented copy, fake metadata, redundant tiny corner repeats of the main
+      title, or filler corner dashes/ticks.
 - [ ] **Proportion & Assets Intact**: Exported dimensions preserve the exact
       canvas aspect ratio, and all embedded images/resources load cleanly (no
       broken paths or missing CORS assets).

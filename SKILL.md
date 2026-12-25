@@ -21,6 +21,10 @@ rendered artifact with your own eyes.
      dates, venues, prices, slogans, serial codes, or literal genre/category
      labels (e.g., do not print "独立摇滚" or "乐队演出" on a band poster—
      express that energy visually).
+   - **No Redundant Corner Echoes**: When no secondary info is provided, do NOT
+     repeat the main title as tiny decorative micro-labels in the corners (or
+     add meaningless corner dashes/dots) just to "fill empty corners"—let pure
+     negative space hold the edges.
    - Organize user-provided details into clear **Information Architecture**:
      **Level 1** (core visual & main title), **Level 2** (essential event info:
      date, city, venue), **Level 3** (secondary credits/QR/organizers). Never

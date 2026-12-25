@@ -51,4 +51,7 @@ just 3 palette/font swaps of the same layout:
   or photo into a row of staggered vertical rectangles.
 - **Generic centered stacks** (title top, icon middle, subtitle bottom) with no
   central visual idea.
+- **Redundant corner title echoes & decorative corner chrome** (repeating the
+  hero title as tiny text at top-right/bottom-left or adding meaningless corner
+  dashes/dots just to "balance" empty corners when no Level 2/3 info exists).
 - **Empty smooth gradient boxes** filled only with scattered tiny dots.
