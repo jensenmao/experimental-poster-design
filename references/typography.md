@@ -60,12 +60,28 @@ Do **not** apply Latin typographic habits blindly to Chinese characters:
     inline CJK `~8–12%` smaller than paired Latin caps—or align their visual
     midlines rather than raw baselines.
 
-## 5. Font Loading & Collision Prevention
+## 5. Font Loading, Variable-Font Safety & Collision Prevention
 - **Always Load Real Fonts**: Include Google Fonts `<link>` (with clean system
   fallbacks) and verify in rendered QA that the intended font actually loaded
   (not silently falling back to `Times` or `Arial`).
+- **Wait for `document.fonts.ready` Before Any `getBBox()` Measurement**: Never
+  run `el.getBBox()` or `getComputedTextLength()` synchronously on initial
+  script execution—it will measure the fallback system font (`Arial`/`Times`)
+  before Google Fonts loads, causing severe post-load overlap or clipping.
+  Always wrap JS measurement/auto-fit logic inside
+  `document.fonts.ready.then(() => { ... })`.
+- **Variable Font Stroke Trap**: Many Google Fonts variable families (`Syne`,
+  `Instrument Serif`, `Noto Sans SC`, etc.) contain overlapping internal glyph
+  contours. Applying raw SVG `stroke` exposes ugly internal crisscrossing seams.
+  Always set `paint-order: stroke fill;` on stroked filled text, or request
+  static non-variable weights / avoid hollow variable-font strokes unless
+  verified cleanly in rendered QA.
+- **Standalone SVG Font Limitation**: External `<link>` Google Fonts will not
+  load when a standalone `.svg` file is opened directly in OS viewers
+  (macOS Preview / Finder). Use HTML or rendered PNG for faithful web-font
+  delivery, and document font dependencies if exporting standalone `.svg`.
 - **Zero Blind Per-Letter Coordinates**: Never split a giant word into separate
   `<text x="...">` nodes with guessed `x` positions. Use one `<text>` with
   `<tspan dy="..." rotate="...">`, OR compute exact positions/scaling via JS
-  `el.getBBox()` / `getComputedTextLength()` so glyphs never crash into each
-  other or clip accidentally off the canvas edge.
+  `el.getBBox()` / `getComputedTextLength()` (after `document.fonts.ready`) so
+  glyphs never crash into each other or clip accidentally off the canvas edge.

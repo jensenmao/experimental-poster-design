@@ -33,6 +33,11 @@ choosing how to integrate it:
   texture/color and the hero title itself becomes the window into that world.
 - **Foreground/Midground Interleaving**: Layer subtle translucent tint/vignette
   bands or typographic elements interacting with the image's depth.
+- **Self-Contained Image Embedding**: Never hardcode machine-local absolute
+  paths (`/Users/.../photo.jpg`) inside `<image href="...">` or CSS `url(...)`,
+  which break when shared or opened in strict browser contexts. Embed
+  user-provided images as **base64 Data URIs** (for truly self-contained HTML)
+  or copy them alongside `index.html` using a clean relative path (`./photo.jpg`).
 
 ## 2. Pure-Code Visual Worlds (When No Image Is Provided)
 Avoid leaving large areas as dead-flat smooth gradients with scattered dots.

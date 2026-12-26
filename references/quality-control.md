@@ -3,6 +3,21 @@
 Never judge a poster solely from HTML/SVG source code. Always inspect the
 **actual rendered image** whenever a browser or screenshot tool is available.
 
+### One-Command Dual-View Render Helper
+Use the bundled helper script to generate **both** a high-res full-size render
+(`preview_full.png`) and a real 260px phone-scale thumbnail
+(`preview_thumb.png`) in one step, then open **both** images with `read_file`:
+
+```bash
+python3 scripts/render_poster.py /path/to/index.html --width 800 --height 1200 --scale 2
+```
+
+- Match `--width` and `--height` to the poster's aspect ratio (e.g., `800×1200`
+  for `2:3`, `900×1200` for `3:4`, `800×1132` for `A3`).
+- Keep the poster flush in the viewport (or add a `?clean` / print rule without
+  extra page margins/toolbars) so the exported PNG captures the exact poster
+  frame cleanly.
+
 ---
 
 ## 1. Three-View Visual Inspection

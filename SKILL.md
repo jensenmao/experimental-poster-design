@@ -90,8 +90,10 @@ over-iterate simple posters):
   surface materiality, and seamless integration of Level 2/3 info.
 
 ### Stage 3: Critique — Production Visual QA & Delivery
-**Pass 3 — Production QA**: Whenever a browser or screenshot tool is available,
-**inspect the actual rendered output—never judge from HTML/SVG source alone.**
+**Pass 3 — Production QA**: Never judge from HTML/SVG source alone. Render and
+**inspect the actual output**—run [render_poster.py](./scripts/render_poster.py)
+(or a browser screenshot tool) to produce both a full-size render and a real
+260px thumbnail, and inspect both images directly.
 
 Follow the full checklist and output specs in
 [quality-control.md](./references/quality-control.md), verifying three views:

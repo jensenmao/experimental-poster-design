@@ -36,6 +36,8 @@ Built around three core design capabilities: **Think → Create → Critique**.
 experimental-poster-design/
 ├── SKILL.md                          # Core entry: principles & Think → Create → Critique workflow
 ├── README.md                         # Overview & installation
+├── scripts/
+│   └── render_poster.py              # Zero-dependency dual-view PNG renderer (full-size + 260px thumbnail)
 ├── references/
 │   ├── masters.md                    # 10 masters: Design Thinking & visual grammar
 │   ├── typography.md                 # CJK & Latin hierarchy, optical alignment, pairing, collision safety
